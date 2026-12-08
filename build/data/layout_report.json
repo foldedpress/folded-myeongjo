@@ -1,0 +1,197 @@
+{
+ "fits": {
+  "p1t": 145,
+  "p1s": 31.5,
+  "p2d": 53,
+  "p5c": 20,
+  "p6a": 45.5,
+  "p6b": 18.5,
+  "p7t": 144.5,
+  "p1g": 129.5,
+  "p2b": 130.5,
+  "p5b": 62.5
+ },
+ "problems": [],
+ "stats": {
+  "rag": {
+   "1-0": {
+    "lines": 3,
+    "beforeMaxEm": 2.79,
+    "afterMaxEm": 2.79
+   },
+   "1-1": {
+    "lines": 3,
+    "beforeMaxEm": 0.66,
+    "afterMaxEm": 0.66
+   },
+   "3-2": {
+    "lines": 7,
+    "beforeMaxEm": 4.16,
+    "afterMaxEm": 3.18
+   },
+   "3-3": {
+    "lines": 7,
+    "beforeMaxEm": 4.52,
+    "afterMaxEm": 3.53
+   },
+   "3-4": {
+    "lines": 6,
+    "beforeMaxEm": 2.49,
+    "afterMaxEm": 2.49
+   },
+   "3-5": {
+    "lines": 6,
+    "beforeMaxEm": 3.39,
+    "afterMaxEm": 2.88
+   },
+   "3-6": {
+    "lines": 6,
+    "beforeMaxEm": 2.93,
+    "afterMaxEm": 2.93
+   },
+   "3-7": {
+    "lines": 5,
+    "beforeMaxEm": 2.61,
+    "afterMaxEm": 2.61
+   },
+   "4-8": {
+    "lines": 6,
+    "beforeMaxEm": 2.49,
+    "afterMaxEm": 2.22
+   },
+   "4-9": {
+    "lines": 3,
+    "beforeMaxEm": 2.06,
+    "afterMaxEm": 2.06
+   },
+   "4-10": {
+    "lines": 4,
+    "beforeMaxEm": 1.25,
+    "afterMaxEm": 1.25
+   },
+   "4-11": {
+    "lines": 3,
+    "beforeMaxEm": 2.35,
+    "afterMaxEm": 2.35
+   },
+   "4-12": {
+    "lines": 3,
+    "beforeMaxEm": 1.86,
+    "afterMaxEm": 1.86
+   },
+   "4-13": {
+    "lines": 4,
+    "beforeMaxEm": 2.25,
+    "afterMaxEm": 2.25
+   },
+   "4-14": {
+    "lines": 3,
+    "beforeMaxEm": 1.5,
+    "afterMaxEm": 1.5
+   },
+   "4-15": {
+    "lines": 2,
+    "beforeMaxEm": 1.5,
+    "afterMaxEm": 1.5
+   },
+   "7-16": {
+    "lines": 2,
+    "beforeMaxEm": 1.64,
+    "afterMaxEm": 1.64
+   },
+   "7-17": {
+    "lines": 2,
+    "beforeMaxEm": 0.34,
+    "afterMaxEm": 0.34
+   },
+   "7-18": {
+    "lines": 2,
+    "beforeMaxEm": 2.17,
+    "afterMaxEm": 2.17
+   },
+   "7-19": {
+    "lines": 2,
+    "beforeMaxEm": 1.64,
+    "afterMaxEm": 1.64
+   },
+   "7-20": {
+    "lines": 2,
+    "beforeMaxEm": 2.39,
+    "afterMaxEm": 2.39
+   },
+   "7-21": {
+    "lines": 3,
+    "beforeMaxEm": 1.49,
+    "afterMaxEm": 1.49
+   },
+   "7-22": {
+    "lines": 2,
+    "beforeMaxEm": 2.36,
+    "afterMaxEm": 2.36
+   },
+   "7-23": {
+    "lines": 2,
+    "beforeMaxEm": 0.6,
+    "afterMaxEm": 0.6
+   },
+   "7-24": {
+    "lines": 1,
+    "beforeMaxEm": 0,
+    "afterMaxEm": 0
+   }
+  },
+  "grid": [
+   24.34,
+   20,
+   7
+  ],
+  "st1": [
+   7,
+   39
+  ],
+  "st2": [
+   7,
+   39
+  ],
+  "st3": [
+   6,
+   43
+  ],
+  "st4": [
+   6,
+   44.4
+  ],
+  "st5": [
+   6,
+   44.4
+  ],
+  "st6": [
+   5,
+   46.8
+  ],
+  "book": {
+   "cpl": 43.7,
+   "contentLines": 28,
+   "notes": {
+    "6": [
+     "내어 건 따옴표"
+    ],
+    "7": [
+     "숫자"
+    ],
+    "8": [
+     "한자"
+    ],
+    "12": [
+     "Bold"
+    ],
+    "15": [
+     "내어 건 따옴표",
+     "로마자"
+    ]
+   }
+  },
+  "maxTopSpreadMm": 0
+ },
+ "hung": 3
+}
