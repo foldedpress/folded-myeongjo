@@ -2,78 +2,79 @@
  "Proportional": {
   "LanguageGroup": 1,
   "BlueValues": [
-   -18,
+   -16,
    0,
-   530,
-   546,
-   737,
-   755,
-   815,
-   826
+   516,
+   531,
+   728,
+   745,
+   805,
+   816
   ],
   "OtherBlues": [
    -271,
-   -259
+   -260
   ],
-  "StdHW": 45,
+  "StdHW": 41,
   "StemSnapH": [
    35,
-   45
+   41
   ],
-  "StdVW": 88,
+  "StdVW": 82,
   "StemSnapV": [
-   38,
-   44,
-   88
+   20,
+   36,
+   82
   ]
  },
  "Alphabetic": {
   "LanguageGroup": 1,
   "BlueValues": [
-   17,
+   18,
    34,
-   527,
-   544,
-   717,
-   734,
-   780,
-   798
+   517,
+   533,
+   715,
+   730,
+   779,
+   793
   ],
   "OtherBlues": [
-   -206,
-   -197
+   -216,
+   -207
   ],
-  "StdHW": 37,
+  "StdHW": 39,
   "StemSnapH": [
-   37,
-   103
+   32,
+   39,
+   72
   ],
-  "StdVW": 93,
+  "StdVW": 87,
   "StemSnapV": [
-   37,
-   78,
-   93
+   36,
+   73,
+   87
   ]
  },
  "DingbatsDigits": {
   "LanguageGroup": 1,
   "BlueValues": [
-   30,
+   28,
    34,
-   527,
-   527,
-   717,
-   717,
-   797,
-   797
+   517,
+   517,
+   715,
+   715,
+   776,
+   776
   ],
-  "StdHW": 39,
+  "StdHW": 38,
   "StemSnapH": [
-   39
+   38
   ],
-  "StdVW": 126,
+  "StdVW": 118,
   "StemSnapV": [
-   126
+   118
   ]
  },
  "Dingbats": {
@@ -84,17 +85,16 @@
    1900,
    1900
   ],
-  "StdHW": 26,
+  "StdHW": 27,
   "StemSnapH": [
-   26,
-   36,
-   44
+   27,
+   36
   ],
   "StdVW": 28,
   "StemSnapV": [
    28,
-   40,
-   60
+   36,
+   55
   ]
  },
  "Generic": {
@@ -113,7 +113,7 @@
   "StdVW": 36,
   "StemSnapV": [
    36,
-   87,
+   81,
    110
   ]
  },
@@ -129,11 +129,11 @@
   "StemSnapH": [
    26
   ],
-  "StdVW": 71,
+  "StdVW": 65,
   "StemSnapV": [
-   31,
-   38,
-   71
+   30,
+   36,
+   65
   ]
  },
  "Jamo": {
@@ -144,17 +144,17 @@
    1100,
    1100
   ],
-  "StdHW": 49,
+  "StdHW": 44,
   "StemSnapH": [
-   20,
-   49,
-   60
+   30,
+   38,
+   44
   ],
-  "StdVW": 66,
+  "StdVW": 61,
   "StemSnapV": [
-   55,
-   66,
-   76
+   53,
+   61,
+   71
   ]
  },
  "Ideographs": {
@@ -169,11 +169,11 @@
   "StemSnapH": [
    26
   ],
-  "StdVW": 71,
+  "StdVW": 65,
   "StemSnapV": [
-   31,
-   38,
-   71
+   30,
+   36,
+   65
   ]
  },
  "Hangul": {
@@ -184,12 +184,12 @@
    1100,
    1100
   ],
-  "StdHW": 60,
+  "StdHW": 43,
   "StemSnapH": [
-   25,
-   60,
-   82
+   32,
+   43,
+   74
   ],
-  "StdVW": 76
+  "StdVW": 71
  }
 }

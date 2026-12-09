@@ -1,5 +1,12 @@
 """Folded Myeongjo (접힌명조) build from Source Han Serif KR VF.
 
+1.200
+- strokes are Source Han Serif's own again: Regular 71/44 and Bold 116/68 (vertical/
+  horizontal, measured on the final glyphs). 1.000-1.101 thickened the horizontals
+  (Regular 76/61, Bold 112/76), which lowered the contrast and made the text gray about
+  25% darker and uneven in print. Only spacing, punctuation, width and features differ
+  from the source now.
+
 1.101
 - a closing quote looks past apostrophes and other closing quotes for its opening one;
   when none is in reach it drops to Latin height only after 50 glyphs (a long Latin
@@ -34,7 +41,7 @@ import geom
 
 VF, OUT = sys.argv[1], sys.argv[2]
 ONLY = os.environ.get('FM_STYLE')
-VERSION = '1.101'
+VERSION = '1.200'
 CAL = json.load(open('/home/claude/work/cal.json'))
 WS, VS, HS, CY = CAL['w'], CAL['V'], CAL['H'], CAL['cy']
 CX = 483.0              # centre of the 966 Hangul cell in the source
@@ -48,8 +55,8 @@ PROP_MEAN = 870         # mean Hangul advance in proportional (palt) mode
 
 STYLES = [
     # name, vertical stem, horizontal stroke, usWeightClass
-    ('Regular', 76.0, 61.0, 400),
-    ('Bold', 112.0, 76.0, 700),
+    ('Regular', 71.06, 44.09, 400),   # 1.200: Source Han Serif's own strokes (wght 400, cal.json)
+    ('Bold', 115.78, 68.28, 700),     # 1.200: Source Han Serif's own strokes (wght 700, cal.json)
 ]
 
 # side bearings (left, right) for punctuation re-spaced for Korean text

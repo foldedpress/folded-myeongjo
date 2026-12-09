@@ -6,13 +6,13 @@ import sys, os, re, json, random, subprocess, collections, time
 
 STYLE = sys.argv[1]
 STAGES = sys.argv[2:] or ['stems', 'cid', 'hint', 'final']
-VER = '1.100'
+VER = '1.200'
 HOME = '/home/claude'
-SRC = f'{HOME}/work/build11/{STYLE}-raw.otf'        # build_product.py 결과
-WORK = f'{HOME}/work/hint11/{STYLE}'
-FDMAP = f'{HOME}/work/hint11/fdmap.json'
-OUT_OTF = f'{HOME}/product11/FoldedMyeongjo-{STYLE}.otf'
-OUT_WOFF2 = f'{HOME}/product11/FoldedMyeongjo-{STYLE}.woff2'
+SRC = f'{HOME}/work/build12/{STYLE}-raw.otf'        # build_product.py 결과
+WORK = f'{HOME}/work/hint12/{STYLE}'
+FDMAP = f'{HOME}/work/hint12/fdmap.json'
+OUT_OTF = f'{HOME}/product13/FoldedMyeongjo-{STYLE}.otf'
+OUT_WOFF2 = f'{HOME}/product13/FoldedMyeongjo-{STYLE}.woff2'
 os.makedirs(WORK, exist_ok=True)
 os.makedirs(os.path.dirname(OUT_OTF), exist_ok=True)
 
@@ -32,15 +32,15 @@ def our_fd(shfd, cls):
 DUMMY = [-250, -250, 1100, 1100]
 DUMMY_DB = [-1100, -1100, 1900, 1900]
 ZONES = {
-    'Regular': {
-        'Proportional': ([-18, 0, 530, 546, 737, 755, 815, 826], [-271, -259]),
-        'Alphabetic': ([17, 34, 527, 544, 717, 734, 780, 798], [-206, -197]),
-        'DingbatsDigits': ([30, 34, 527, 527, 717, 717, 797, 797], None),
+    'Regular': {   # 1.200: 본명조 획 굵기로 다시 잼(latin_bounds.py)
+        'Proportional': ([-16, 0, 516, 531, 728, 745, 805, 816], [-271, -260]),
+        'Alphabetic': ([18, 34, 517, 533, 715, 730, 779, 793], [-216, -207]),
+        'DingbatsDigits': ([28, 34, 517, 517, 715, 715, 776, 776], None),
     },
-    'Bold': {
-        'Proportional': ([-19, 0, 542, 559, 745, 764, 823, 834], [-271, -259]),
-        'Alphabetic': ([17, 34, 536, 555, 718, 736, 781, 801], [-199, -190]),
-        'DingbatsDigits': ([32, 34, 536, 536, 718, 718, 813, 813], None),
+    'Bold': {   # 1.200: 본명조 Bold 획 굵기로 다시 잼(latin_bounds.py)
+        'Proportional': ([-19, 0, 536, 552, 741, 759, 819, 830], [-271, -259]),
+        'Alphabetic': ([17, 34, 532, 549, 718, 734, 781, 800], [-202, -193]),
+        'DingbatsDigits': ([32, 34, 532, 532, 718, 718, 806, 806], None),
     },
 }
 NO_SNAPV = {'Hangul'}          # 본명조 Hangul 사전처럼 세로 StemSnap은 두지 않는다

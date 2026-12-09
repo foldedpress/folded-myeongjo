@@ -7,7 +7,7 @@
   "p6a": 45.5,
   "p6b": 18.5,
   "p7t": 144.5,
-  "p1g": 116,
+  "p1g": 116.5,
   "p2b": 112,
   "p5b": 44
  },
@@ -19,13 +19,13 @@
   "rag": {
    "1-0": {
     "lines": 4,
-    "beforeMaxEm": 2.49,
-    "afterMaxEm": 2.49
+    "beforeMaxEm": 0.57,
+    "afterMaxEm": 0.57
    },
    "1-1": {
     "lines": 3,
-    "beforeMaxEm": 0.66,
-    "afterMaxEm": 0.66
+    "beforeMaxEm": 0.7,
+    "afterMaxEm": 0.7
    },
    "3-2": {
     "lines": 7,
@@ -44,8 +44,8 @@
    },
    "3-5": {
     "lines": 6,
-    "beforeMaxEm": 3.39,
-    "afterMaxEm": 2.88
+    "beforeMaxEm": 2.87,
+    "afterMaxEm": 2.87
    },
    "3-6": {
     "lines": 6,
@@ -64,18 +64,18 @@
    },
    "4-9": {
     "lines": 3,
-    "beforeMaxEm": 2.06,
-    "afterMaxEm": 2.06
+    "beforeMaxEm": 2.1,
+    "afterMaxEm": 2.1
    },
    "4-10": {
     "lines": 4,
-    "beforeMaxEm": 1.25,
-    "afterMaxEm": 1.25
+    "beforeMaxEm": 1.26,
+    "afterMaxEm": 1.26
    },
    "4-11": {
     "lines": 3,
-    "beforeMaxEm": 2.35,
-    "afterMaxEm": 2.35
+    "beforeMaxEm": 2.39,
+    "afterMaxEm": 2.39
    },
    "4-12": {
     "lines": 3,
@@ -89,18 +89,18 @@
    },
    "4-14": {
     "lines": 3,
-    "beforeMaxEm": 1.5,
-    "afterMaxEm": 1.5
+    "beforeMaxEm": 1.49,
+    "afterMaxEm": 1.49
    },
    "4-15": {
     "lines": 2,
-    "beforeMaxEm": 1.5,
-    "afterMaxEm": 1.5
+    "beforeMaxEm": 1.49,
+    "afterMaxEm": 1.49
    },
    "7-16": {
     "lines": 3,
-    "beforeMaxEm": 3.1,
-    "afterMaxEm": 3.1
+    "beforeMaxEm": 3.09,
+    "afterMaxEm": 3.09
    },
    "7-19": {
     "lines": 2,
@@ -109,28 +109,28 @@
    },
    "7-20": {
     "lines": 2,
-    "beforeMaxEm": 4.09,
-    "afterMaxEm": 4.09
+    "beforeMaxEm": 4.15,
+    "afterMaxEm": 4.15
    },
    "7-21": {
     "lines": 3,
-    "beforeMaxEm": 1.49,
-    "afterMaxEm": 1.49
+    "beforeMaxEm": 1.54,
+    "afterMaxEm": 1.54
    },
    "7-22": {
     "lines": 2,
-    "beforeMaxEm": 2.36,
-    "afterMaxEm": 2.36
+    "beforeMaxEm": 2.47,
+    "afterMaxEm": 2.47
    },
    "7-23": {
     "lines": 2,
-    "beforeMaxEm": 0.6,
-    "afterMaxEm": 0.6
+    "beforeMaxEm": 0.64,
+    "afterMaxEm": 0.64
    },
    "7-24": {
     "lines": 3,
-    "beforeMaxEm": 1.14,
-    "afterMaxEm": 1.14
+    "beforeMaxEm": 1.95,
+    "afterMaxEm": 1.95
    }
   },
   "grid": [

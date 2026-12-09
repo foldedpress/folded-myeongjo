@@ -2,7 +2,7 @@ import os, re, json, html, threading, functools, http.server, socketserver, shut
 from fontTools.ttLib import TTFont
 from playwright.sync_api import sync_playwright
 
-ROOT = '/home/claude/product12'
+ROOT = '/home/claude/product13'
 SPEC = f'{ROOT}/spec'
 os.makedirs(SPEC, exist_ok=True)
 shutil.copy('/home/claude/dl/SourceHanSerifKR-Regular.otf', f'{SPEC}/BMJ.otf')
@@ -10,7 +10,7 @@ for s in ('Regular', 'Bold'):
     shutil.copy(f'{ROOT}/FoldedMyeongjo-{s}.otf', f'{SPEC}/FM-{s}.otf')
 B = {r['style']: r for r in json.load(open(f'{ROOT}/build.json'))}
 esc = html.escape
-VER, DATE = '1.101', '2026. 12. 9.'
+VER, DATE = '1.200', '2026. 12. 9.'
 
 PA = ('밤이 깊어지자 인쇄소 골목의 셔터가 하나씩 내려갔다. 마지막까지 불이 켜진 곳은 활판을 정리하던 김 씨의 작업장이었다. '
       '그는 납 활자를 한 줄씩 꺼내 손끝으로 쓸어 보고, 닳은 글자만 골라 종이 상자에 담았다. 뺐다 꽂았다 하기를 수천 번, '
@@ -153,7 +153,7 @@ P.append(f"""<section class='page'>
 <div>{lab('<b>펴낸 곳</b><br>접힌프레스, 한하람디자인스튜디오')}</div>
 </div>
 <div class='row' style='grid-template-columns:1fr'>
-<div style='padding:2.6mm 2.6mm 3mm'><p class='s' data-tt data-hang data-rag style="font:400 11pt/19pt 'FM'">본명조의 윤곽을 바탕에 두고, 책 본문을 짤 때마다 손으로 고치던 것들을 글꼴 안에 넣었다. 가로획을 굵혀 작은 크기에서도 획이 버티게 했고, 폭을 줄여 자간 0으로도 글줄이 단단하게 붙는다. 괄호와 따옴표, 줄표, 붙임표는 처음부터 한글 높이로 그렸고, 로마자 옆에서만 원래 높이로 바뀌게 했다. 자간과 커닝, 오픈타입 메뉴는 기본값 그대로 두면 된다.</p>
+<div style='padding:2.6mm 2.6mm 3mm'><p class='s' data-tt data-hang data-rag style="font:400 11pt/19pt 'FM'">디자이너는 조판할 때 글줄을 여기저기 손으로 접어 가며 짠다. 접힌명조는 이미 접혀 있는 명조다. 본명조의 윤곽과 획 굵기를 그대로 두고, 책 본문을 짤 때마다 손으로 고치던 것들을 글꼴 안에 넣었다. 폭을 줄여 자간 0으로도 글줄이 단단하게 붙는다. 괄호와 따옴표, 줄표, 붙임표는 처음부터 한글 높이로 그렸고, 로마자 옆에서만 원래 높이로 바뀌게 했다. 자간과 커닝, 오픈타입 메뉴는 기본값 그대로 두면 된다.</p>
 <p class='s' data-hang data-rag style="font:400 11pt/19pt 'FM';margin-top:4mm">{PC_HTML}</p></div>
 </div>
 <div class='row grow' style='grid-template-columns:repeat(3,1fr)'>{glyph_cells(400, 'Regular')}</div>
@@ -166,15 +166,15 @@ big2 = lambda fam, name: (f"<div class='cell'>{size_lab(name + '  {}pt', 'p2b')}
 P.append(f"""<section class='page'>
 <div class='h'><span>본명조에서 바뀐 것</span><span>Regular 기준, 1,000유닛</span></div>
 <table><tr><th style='width:24%'>항목</th><th style='width:34%'>본명조 Regular</th><th>접힌명조 Regular</th></tr>
-<tr><td>세로획 / 가로획</td><td>71 / 44 (1.6배)</td><td>{R['V']:.0f} / {R['H']:.0f} ({R['ratio']}배). Bold {Bd['V']:.0f} / {Bd['H']:.0f} ({Bd['ratio']}배)</td></tr>
+<tr><td>세로획 / 가로획</td><td>71 / 44 (1.6배)</td><td>같음. Bold {Bd['V']:.0f} / {Bd['H']:.0f}도 본명조 Bold와 같음</td></tr>
 <tr><td>한글 폭</td><td>966 고정</td><td>910 고정, 글자를 칸 안 광학 중심에 앉힘</td></tr>
 <tr><td>글자 몸집</td><td>100%</td><td>가로 95%, 세로 98%</td></tr>
 <tr><td>비례 메트릭(palt)</td><td>한글 0자</td><td>한글 {R['hangul']:,}자, 켜면 평균 폭 {R['prop_mean']:.0f}</td></tr>
 <tr><td>괄호, 따옴표, 줄표, 붙임표</td><td>로마자 높이. 한국어로 지정한 글에서는 한글 높이 모양으로 바뀌고 폭이 넓어짐(괄호 374, 줄표 1,091)</td><td>처음부터 한글 높이. 로마자 옆에서만 원래 높이(문맥 대체), 닫는 쪽은 여는 쪽을 따름. 언어 지정과 상관없음</td></tr>
-<tr><td>띄어쓰기</td><td>256. 문맥 대체가 켜진 한글 사이와 한국어로 지정한 글에서는 310</td><td>242. 어느 프로그램, 어떤 언어 지정에서나 같음</td></tr>
+<tr><td>띄어쓰기</td><td>256. 문맥 대체가 켜진 한글 사이와 한국어로 지정한 글에서는 310</td><td>243. 어느 프로그램, 어떤 언어 지정에서나 같음</td></tr>
 <tr><td>글자</td><td>{n_cp:,}자, 옛한글 조합, 세로쓰기</td><td>같음</td></tr>
 <tr><td>『』「」〈〉《》</td><td>전각, 바깥쪽 빈칸 532~657</td><td>반각, 바깥 60~70, 안쪽 15</td></tr>
-<tr><td>로마자와 숫자</td><td>Source 계열 로마자</td><td>폭 95%, 대비를 한글에 맞춤, 쌍 커닝 {R['kern_pairs']:,}쌍 옮김</td></tr>
+<tr><td>로마자와 숫자</td><td>Source 계열 로마자</td><td>폭 95%, 획 굵기는 본명조 그대로, 쌍 커닝 {R['kern_pairs']:,}쌍 옮김</td></tr>
 <tr><td>화면 힌트</td><td>CID 구조, 열여덟 묶음</td><td>같은 CID 구조, 아홉 묶음, 힌트 값은 이 글꼴 윤곽에서 다시 잼</td></tr>
 </table>
 <div class='row top' style='grid-template-columns:24mm 1fr;margin-top:4mm'><div>{size_lab('본명조  {}pt', 'p2d')}</div><div><p class='s fit nw' data-fit='w' data-group='p2d' data-trim='0' style="font:44pt/1.25 'BMJ'">{DISPLAY}</p></div></div>
@@ -246,7 +246,7 @@ rows7 = [
     ('라이선스', "SIL Open Font License 1.1. 인쇄, 웹, 영상, 로고, 임베딩에 무료로 쓰고, 고치고, 다시 배포할 수 있다. 글꼴 파일만 따로 팔 수는 없고, 고친 글꼴은 같은 라이선스로 배포해야 한다. 바탕인 본명조의 예약 글꼴 이름 'Source'는 고친 글꼴에 쓸 수 없어서 이름을 새로 붙였다."),
     ('바탕', "Source Han Serif KR 2.003 가변판. Adobe, Google 제작, 한국어 디자인 협력 산돌커뮤니케이션. Copyright 2017-2022 Adobe, with Reserved Font Name 'Source'."),
     ('펴낸 곳', "접힌프레스, 한하람디자인스튜디오 (notjust.co.kr). 방향과 판정은 한하람이 정했고, 윤곽 변환과 빌드는 AI(Claude)와 함께 했다."),
-    ('판', f"{VER} ({DATE}) 웹 브라우저에서 닫는 따옴표가 여는 쪽과 어긋나던 것을 바로잡음. 1.100 문장부호를 처음부터 한글 높이로 그리고 본명조 글자를 모두 넣음, 옛한글 조합과 세로쓰기. 1.001 화면 힌트와 CID 구조. 1.000 첫 판."),
+    ('판', f"{VER} ({DATE}) 획 굵기를 본명조로 되돌림, 웹 브라우저에서 닫는 따옴표가 여는 쪽과 어긋나던 것을 바로잡음. 1.100 문장부호를 처음부터 한글 높이로 그리고 본명조 글자를 모두 넣음. 1.001 화면 힌트와 CID 구조. 1.000 첫 판."),
 ]
 def code(t):
     for c in ("font-family: 'Folded Myeongjo';", 'word-break: keep-all;'):
