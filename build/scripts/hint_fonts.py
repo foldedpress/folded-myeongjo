@@ -1,25 +1,27 @@
 # 접힌명조 힌팅 파이프라인
-# 1.000(이름 방식 CFF, 힌트 없음)을 본명조처럼 CID 방식 + 묶음별 힌트 사전(FDArray)으로 바꾸고
+# 빌드 결과(이름 방식 CFF, 힌트 없음)를 본명조처럼 CID 방식 + 묶음별 힌트 사전(FDArray)으로 바꾸고
 # otfautohint로 힌트를 넣은 뒤 서브루틴 압축과 WOFF2까지 만든다.
 # 사용: python3 -I hint_fonts.py <Regular|Bold> <stage...>   (stage: stems cid hint final)
 import sys, os, re, json, random, subprocess, collections, time
 
 STYLE = sys.argv[1]
 STAGES = sys.argv[2:] or ['stems', 'cid', 'hint', 'final']
-VER = '1.001'
+VER = '1.100'
 HOME = '/home/claude'
-SRC = f'{HOME}/work/hint/{STYLE}-1.000.otf'          # 1.000 원본 사본
-WORK = f'{HOME}/work/hint/{STYLE}'
-FDMAP = f'{HOME}/work/hint/fdmap.json'
-OUT_OTF = f'{HOME}/product/FoldedMyeongjo-{STYLE}.otf'
-OUT_WOFF2 = f'{HOME}/product/FoldedMyeongjo-{STYLE}.woff2'
+SRC = f'{HOME}/work/build11/{STYLE}-raw.otf'        # build_product.py 결과
+WORK = f'{HOME}/work/hint11/{STYLE}'
+FDMAP = f'{HOME}/work/hint11/fdmap.json'
+OUT_OTF = f'{HOME}/product11/FoldedMyeongjo-{STYLE}.otf'
+OUT_WOFF2 = f'{HOME}/product11/FoldedMyeongjo-{STYLE}.woff2'
 os.makedirs(WORK, exist_ok=True)
+os.makedirs(os.path.dirname(OUT_OTF), exist_ok=True)
 
 FDS = ['Proportional', 'Alphabetic', 'DingbatsDigits', 'Dingbats', 'Generic', 'Kana', 'Jamo', 'Ideographs', 'Hangul']
 
 def our_fd(shfd, cls):
     if cls == 'han': return 'Hangul'
-    if cls == 'lat': return 'Proportional'
+    if cls in ('lat', 'space', 'notdef'): return 'Proportional'
+    if cls in ('jcell', 'jover'): return 'Jamo'
     if shfd in ('Alphabetic', 'AlphabeticDigits'): return 'Alphabetic'
     if shfd in ('DingbatsDigits', 'Dingbats', 'Kana', 'Ideographs'): return shfd
     if shfd == 'Hangul': return 'Jamo'
