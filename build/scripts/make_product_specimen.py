@@ -2,7 +2,7 @@ import os, re, json, html, threading, functools, http.server, socketserver, shut
 from fontTools.ttLib import TTFont
 from playwright.sync_api import sync_playwright
 
-ROOT = '/home/claude/product'
+ROOT = '/home/claude/product11'
 SPEC = f'{ROOT}/spec'
 os.makedirs(SPEC, exist_ok=True)
 shutil.copy('/home/claude/dl/SourceHanSerifKR-Regular.otf', f'{SPEC}/BMJ.otf')
@@ -10,7 +10,7 @@ for s in ('Regular', 'Bold'):
     shutil.copy(f'{ROOT}/FoldedMyeongjo-{s}.otf', f'{SPEC}/FM-{s}.otf')
 B = {r['style']: r for r in json.load(open(f'{ROOT}/build.json'))}
 esc = html.escape
-VER, DATE = '1.001', '2026. 12. 9.'
+VER, DATE = '1.100', '2026. 12. 9.'
 
 PA = ('밤이 깊어지자 인쇄소 골목의 셔터가 하나씩 내려갔다. 마지막까지 불이 켜진 곳은 활판을 정리하던 김 씨의 작업장이었다. '
       '그는 납 활자를 한 줄씩 꺼내 손끝으로 쓸어 보고, 닳은 글자만 골라 종이 상자에 담았다. 뺐다 꽂았다 하기를 수천 번, '
@@ -48,7 +48,8 @@ GLY = ['가나다라마바사아자차카타파하 갉갊갋값 뷁쀍',
        '韓國 活字 文化 書冊 讀書 印刷 出版',
        'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
        'abcdefghijklmnopqrstuvwxyz 0123456789',
-       '※ ○ ● □ ■ △ ▲ → ← 〈글〉 《책》 ₩ № ™']
+       '※ ○ ● □ ■ △ ▲ → ← 〈글〉 《책》 ₩ № ™',
+       '나랏\u302E 말\u302F\u110A\u119E미\u302E \u1112\u119E\u11AB글 \u1100\u119E\u1105\u119E\u11B7 ⋯ 〜']
 GRIDSRC = ''.join(chr(c) for c in range(0xAC00, 0xD7A4) if len(chr(c).encode('euc_kr')) == 2)[:900]
 WF = PA + ' 상자 옆면에는 연필로 쓴 숫자가 겹겹이 남아 있었다. 1987, 1994, 2003. 새 활자(活字)를 들인 해였다.'
 
@@ -73,7 +74,8 @@ for s in ('Regular', 'Bold'):
 FR = TTFont(f'{SPEC}/FM-Regular.otf')
 cmr = FR.getBestCmap()
 n_han = sum(0xAC00 <= c <= 0xD7A3 for c in cmr)
-n_hj = sum(0x4E00 <= c <= 0x9FFF or 0xF900 <= c <= 0xFAFF for c in cmr)
+n_hj = sum(0x3400 <= c <= 0x4DBF or 0x4E00 <= c <= 0x9FFF or 0xF900 <= c <= 0xFAFF or 0x20000 <= c <= 0x3FFFF for c in cmr)
+n_cp = len(cmr)
 n_gl = len(FR.getGlyphOrder())
 asc, dsc = FR['hhea'].ascent, -FR['hhea'].descent
 R, Bd = B['Regular'], B['Bold']
@@ -138,19 +140,20 @@ glyph_cells = lambda w, wname: ''.join(
 P.append(f"""<section class='page'>
 <div class='row top' style='grid-template-columns:1fr'><div style='padding:3.4mm 2.6mm 3.6mm'>
 <div class='s fit nw' data-fit='w' data-group='p1t' data-max='260' data-trim='0' style="font:400 96pt/1.02 'FM';letter-spacing:-0.02em">접힌명조</div>
-<div class='s nw' data-trim='4' data-ink style="font:400 30pt/1.2 'FM';letter-spacing:-0.005em">Folded Myeongjo</div></div></div>
+<div class='s nw' data-trim='4' data-ink style="font:400 30pt/1.2 'FM';letter-spacing:-0.005em">Folded Myeongjo</div>
+<div class='s nw' data-ink style="font:400 15pt/1.3 'FM';margin-top:3mm">손대지 않고 짜기</div></div></div>
 <div class='row' style='grid-template-columns:1fr 1fr'>
 <div>{size_lab('Regular  {}pt', 'p1s')}<div class='s fit nw' data-fit='w' data-group='p1s' data-trim='2' style="font:400 26pt/1.3 'FM'">글줄이 흐르는 본문</div></div>
 <div>{size_lab('Bold  {}pt', 'p1s')}<div class='s fit nw' data-fit='w' data-group='p1s' data-trim='2' style="font:700 26pt/1.3 'FM'">굵어도 단정한 강조</div></div>
 </div>
 <div class='row' style='grid-template-columns:repeat(4,1fr)'>
 <div>{lab(f'<b>버전</b><br>{VER}, {DATE}')}</div>
-<div>{lab(f'<b>글자</b><br>한글 {n_han:,}자, 한자 {n_hj:,}자, 로마자, KS X 1001 기호')}</div>
+<div>{lab(f'<b>글자</b><br>본명조 KR과 같은 {n_cp:,}자. 한글 {n_han:,}, 한자 {n_hj:,}, 옛한글 자모, 로마자, 기호')}</div>
 <div>{lab('<b>라이선스</b><br>SIL Open Font License 1.1, 무료')}</div>
 <div>{lab('<b>펴낸 곳</b><br>접힌프레스, 한하람디자인스튜디오')}</div>
 </div>
 <div class='row' style='grid-template-columns:1fr'>
-<div style='padding:2.6mm 2.6mm 3mm'><p class='s' data-tt data-hang data-rag style="font:400 11pt/19pt 'FM'">본명조의 윤곽을 바탕에 두고 획 대비와 비례, 간격, 문장부호를 책 본문에 맞게 다시 짰다. 가로획을 굵혀 작은 크기에서도 획이 버티게 했고, 폭을 줄여 자간을 건드리지 않아도 글줄이 단단하게 붙는다. 괄호와 따옴표, 줄표는 옆 글자가 한글인지 로마자인지 보고 높이를 바꾼다.</p>
+<div style='padding:2.6mm 2.6mm 3mm'><p class='s' data-tt data-hang data-rag style="font:400 11pt/19pt 'FM'">본명조의 윤곽을 바탕에 두고, 책 본문을 짤 때마다 손으로 고치던 것들을 글꼴 안에 넣었다. 가로획을 굵혀 작은 크기에서도 획이 버티게 했고, 폭을 줄여 자간 0으로도 글줄이 단단하게 붙는다. 괄호와 따옴표, 줄표, 붙임표는 처음부터 한글 높이로 그렸고, 로마자 옆에서만 원래 높이로 바뀌게 했다. 자간과 커닝, 오픈타입 메뉴는 기본값 그대로 두면 된다.</p>
 <p class='s' data-hang data-rag style="font:400 11pt/19pt 'FM';margin-top:4mm">{PC_HTML}</p></div>
 </div>
 <div class='row grow' style='grid-template-columns:repeat(3,1fr)'>{glyph_cells(400, 'Regular')}</div>
@@ -167,7 +170,9 @@ P.append(f"""<section class='page'>
 <tr><td>한글 폭</td><td>966 고정</td><td>910 고정, 글자를 칸 안 광학 중심에 앉힘</td></tr>
 <tr><td>글자 몸집</td><td>100%</td><td>가로 95%, 세로 98%</td></tr>
 <tr><td>비례 메트릭(palt)</td><td>한글 0자</td><td>한글 {R['hangul']:,}자, 켜면 평균 폭 {R['prop_mean']:.0f}</td></tr>
-<tr><td>괄호, 따옴표, 줄표</td><td>늘 로마자 높이</td><td>한글이나 한자 옆에서만 한글 높이(문맥 대체)</td></tr>
+<tr><td>괄호, 따옴표, 줄표, 붙임표</td><td>로마자 높이. 한국어로 지정한 글에서는 한글 높이 모양으로 바뀌고 폭이 넓어짐(괄호 374, 줄표 1,091)</td><td>처음부터 한글 높이. 로마자 옆에서만 원래 높이(문맥 대체), 닫는 쪽은 여는 쪽을 따름. 언어 지정과 상관없음</td></tr>
+<tr><td>띄어쓰기</td><td>256. 문맥 대체가 켜진 한글 사이와 한국어로 지정한 글에서는 310</td><td>242. 어느 프로그램, 어떤 언어 지정에서나 같음</td></tr>
+<tr><td>글자</td><td>{n_cp:,}자, 옛한글 조합, 세로쓰기</td><td>같음</td></tr>
 <tr><td>『』「」〈〉《》</td><td>전각, 바깥쪽 빈칸 532~657</td><td>반각, 바깥 60~70, 안쪽 15</td></tr>
 <tr><td>로마자와 숫자</td><td>Source 계열 로마자</td><td>폭 95%, 대비를 한글에 맞춤, 쌍 커닝 {R['kern_pairs']:,}쌍 옮김</td></tr>
 <tr><td>화면 힌트</td><td>CID 구조, 열여덟 묶음</td><td>같은 CID 구조, 아홉 묶음, 힌트 값은 이 글꼴 윤곽에서 다시 잼</td></tr>
@@ -213,7 +218,8 @@ P.append(f"""<section class='page'>
 <div class='h'><span>문장부호</span><span>자간 0, 커닝 메트릭, 여백을 보이려고 글자 상자 기준 정렬</span></div>
 <div class='row top' style='grid-template-columns:24mm 1fr'><div>{size_lab('본명조  {}pt', 'p5c')}</div><div><div class='s fit nw' data-fit='w' data-box data-lines data-group='p5c' data-trim='0' style="font:17pt/1.6 'BMJ'">{lines(CHK)}</div></div></div>
 <div class='row' style='grid-template-columns:24mm 1fr'><div>{size_lab('접힌명조  {}pt', 'p5c')}</div><div><div class='s fit nw' data-fit='w' data-box data-lines data-group='p5c' data-trim='0' style="font:17pt/1.6 'FM'">{lines(CHK)}</div></div></div>
-<div class='row' style='grid-template-columns:1fr'><div>{lab('접힌명조에서 괄호, 대괄호, 따옴표, 줄표는 바로 옆 글자가 한글이나 한자일 때만 한글 높이로 올라간다. 넷째 줄의 (Latin)과 “Latin”은 원래 높이에 머문다. 낫표와 겹낫표는 반각으로 줄여 조사가 바로 붙는다.')}</div></div>
+<div class='row' style='grid-template-columns:24mm 1fr'><div>{size_lab('접힌명조, 문맥 대체 끔  {}pt', 'p5c')}</div><div><div class='s fit nw' data-fit='w' data-box data-lines data-group='p5c' data-trim='0' style="font:17pt/1.6 'FM';font-feature-settings:'calt' 0">{lines(CHK)}</div></div></div>
+<div class='row' style='grid-template-columns:1fr'><div>{lab('접힌명조의 괄호, 대괄호, 따옴표, 줄표는 처음부터 한글 높이로 그렸다. 문맥 대체가 켜진 곳에서는 로마자가 든 괄호와 따옴표만 원래 높이로 바뀌고, 닫는 쪽은 여는 쪽 높이를 따른다. 넷째 줄의 (Latin)과 “Latin”이 그 경우다. 문맥 대체를 끈 셋째 판은 한국어 세 줄이 둘째 판과 같다. 낫표와 겹낫표는 반각으로 줄여 조사가 바로 붙는다.')}</div></div>
 <div class='row grow' style='grid-template-columns:1fr 1fr'>{big5('BMJ', '본명조')}{big5('FM', '접힌명조')}</div>
 {foot(5)}</section>""")
 
@@ -232,22 +238,21 @@ P.append(f"""<section class='page'>
 
 # 7쪽 쓰는 법과 라이선스
 rows7 = [
-    ('인디자인', "커닝은 기본값인 '메트릭'으로 두고 자간 0에서 시작한다. OpenType 메뉴의 '문맥 대체'가 켜져 있어야 괄호와 따옴표가 한글 높이로 올라간다. 비례 조판이 필요하면 같은 메뉴에서 '비례 메트릭'을 켠다."),
-    ('웹', "font-family: 'Folded Myeongjo'; 비례 조판은 font-feature-settings: \"palt\" 1; 로 켠다. 한글 전체가 든 파일이라 웹에서는 쓰는 글자만 잘라 올리기를 권한다."),
-    ('오픈타입 기능', f"kern: 로마자 쌍 커닝 {R['kern_pairs']:,}쌍. calt: 한글과 한자 옆의 괄호, 따옴표, 줄표를 한글 높이로. palt: 한글 비례 메트릭."),
+    ('설정', "따로 할 것이 없다. 자간 0, 커닝 기본값, 오픈타입 메뉴도 기본값 그대로 둔다. 문맥 대체를 쓰지 않는 워드에서도, 쓰는 인디자인과 웹에서도 한국어 문장의 문장부호는 같은 높이로 나온다. 글의 언어를 한국어로 지정하든 안 하든 같다."),
+    ('글꼴이 못 하는 것', "줄바꿈과 행간은 프로그램이 정한다. 웹에서는 word-break: keep-all; 한 줄로 어절 단위 줄바꿈을 켠다. 행간은 본문 기준 글자 크기의 170% 안팎, 9.5pt에 16.5pt를 권한다."),
+    ('오픈타입 기능', f"kern: 로마자 쌍 커닝 {R['kern_pairs']:,}쌍. calt: 로마자가 든 괄호와 따옴표, 로마자 소문자 옆 줄표와 붙임표를 로마자 높이로. palt: 한글 비례 메트릭, 켜서 쓰는 선택. vert, vrt2: 세로쓰기. ljmo, vjmo, tjmo: 옛한글 자모 조합."),
     ('화면 힌트', "윈도와 리눅스 화면용 힌트. 한글, 한자, 로마자, 기호를 아홉 묶음으로 나눠 묶음마다 획 굵기 값을 따로 줬다. 인쇄와 맥 화면에서는 쓰이지 않는다."),
-    ('글리프와 수치', f"글리프 {n_gl:,}개(한글 {n_han:,}자, 한자 {n_hj:,}자, 로마자와 기호). 1,000유닛, 한글 폭 910, 기본 줄 높이 {asc + dsc:,}({asc:,}과 −{dsc})."),
+    ('글리프와 수치', f"글리프 {n_gl:,}개, 유니코드 {n_cp:,}자(한글 {n_han:,}자, 한자 {n_hj:,}자, 옛한글 자모, 로마자와 기호). 1,000유닛, 한글 폭 910, 세로쓰기 높이 1,000, 기본 줄 높이 {asc + dsc:,}({asc:,}과 −{dsc})."),
     ('라이선스', "SIL Open Font License 1.1. 인쇄, 웹, 영상, 로고, 임베딩에 무료로 쓰고, 고치고, 다시 배포할 수 있다. 글꼴 파일만 따로 팔 수는 없고, 고친 글꼴은 같은 라이선스로 배포해야 한다. 바탕인 본명조의 예약 글꼴 이름 'Source'는 고친 글꼴에 쓸 수 없어서 이름을 새로 붙였다."),
     ('바탕', "Source Han Serif KR 2.003 가변판. Adobe, Google 제작, 한국어 디자인 협력 산돌커뮤니케이션. Copyright 2017-2022 Adobe, with Reserved Font Name 'Source'."),
     ('펴낸 곳', "접힌프레스, 한하람디자인스튜디오 (notjust.co.kr). 방향과 판정은 한하람이 정했고, 윤곽 변환과 빌드는 AI(Claude)와 함께 했다."),
-    ('판', f"{VER} ({DATE}) 화면용 힌트를 넣고 CID 구조로 바꿈. 1.000 ({DATE}) 첫 판."),
+    ('판', f"{VER} ({DATE}) 문장부호를 처음부터 한글 높이로 그림, 본명조 글자를 모두 넣고 옛한글 조합과 세로쓰기를 더함, 넓은 로마자 18자의 기준선을 바로잡음. 1.001 화면 힌트와 CID 구조. 1.000 첫 판."),
 ]
-CODE = ["font-family: 'Folded Myeongjo';", 'font-feature-settings: "palt" 1;', 'kern', 'calt', 'palt']
 def code(t):
-    for c in CODE:
+    for c in ("font-family: 'Folded Myeongjo';", 'word-break: keep-all;'):
         e = esc(c)
-        t = t.replace(e + ':', f"<code>{e}</code>:") if c in ('kern', 'calt', 'palt') else t.replace(e, f'<code>{e}</code>')
-    return t
+        t = t.replace(e, f'<code>{e}</code>')
+    return re.sub(r'\b(kern|calt|palt|vert|vrt2|ljmo|vjmo|tjmo)\b', r'<code>\1</code>', t)
 rows7_html = ''.join(
     f"<div class='row grow{' top' if i == 0 else ''}' style='grid-template-columns:30mm 1fr'><div>{lab(f'<b>{a}</b>')}</div>"
     f"<div><p class='s' data-tt data-hang data-rag style=\"font:400 10pt/17pt 'FM'\">{code(esc(b))}</p></div></div>" for i, (a, b) in enumerate(rows7))

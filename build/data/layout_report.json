@@ -7,17 +7,20 @@
   "p6a": 45.5,
   "p6b": 18.5,
   "p7t": 144.5,
-  "p1g": 129.5,
-  "p2b": 130.5,
-  "p5b": 62.5
+  "p1g": 116,
+  "p2b": 112,
+  "p5b": 56.5
  },
- "problems": [],
+ "problems": [
+  "rag fallback 7-17",
+  "rag fallback 7-18"
+ ],
  "stats": {
   "rag": {
    "1-0": {
-    "lines": 3,
-    "beforeMaxEm": 2.79,
-    "afterMaxEm": 2.79
+    "lines": 4,
+    "beforeMaxEm": 2.49,
+    "afterMaxEm": 2.49
    },
    "1-1": {
     "lines": 3,
@@ -95,19 +98,9 @@
     "afterMaxEm": 1.5
    },
    "7-16": {
-    "lines": 2,
-    "beforeMaxEm": 1.64,
-    "afterMaxEm": 1.64
-   },
-   "7-17": {
-    "lines": 2,
-    "beforeMaxEm": 0.34,
-    "afterMaxEm": 0.34
-   },
-   "7-18": {
-    "lines": 2,
-    "beforeMaxEm": 2.17,
-    "afterMaxEm": 2.17
+    "lines": 3,
+    "beforeMaxEm": 3.1,
+    "afterMaxEm": 3.1
    },
    "7-19": {
     "lines": 2,
@@ -116,8 +109,8 @@
    },
    "7-20": {
     "lines": 2,
-    "beforeMaxEm": 2.39,
-    "afterMaxEm": 2.39
+    "beforeMaxEm": 4.09,
+    "afterMaxEm": 4.09
    },
    "7-21": {
     "lines": 3,
@@ -135,15 +128,15 @@
     "afterMaxEm": 0.6
    },
    "7-24": {
-    "lines": 1,
-    "beforeMaxEm": 0,
-    "afterMaxEm": 0
+    "lines": 2,
+    "beforeMaxEm": 2.82,
+    "afterMaxEm": 2.82
    }
   },
   "grid": [
    24.34,
    20,
-   7
+   5
   ],
   "st1": [
    7,
