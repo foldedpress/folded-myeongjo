@@ -3,13 +3,13 @@
   "p1t": 145,
   "p1s": 31.5,
   "p2d": 53,
-  "p5c": 20,
+  "p5c": 23.5,
   "p6a": 45.5,
   "p6b": 18.5,
   "p7t": 144.5,
   "p1g": 116,
   "p2b": 112,
-  "p5b": 56.5
+  "p5b": 44
  },
  "problems": [
   "rag fallback 7-17",
@@ -128,9 +128,9 @@
     "afterMaxEm": 0.6
    },
    "7-24": {
-    "lines": 2,
-    "beforeMaxEm": 2.82,
-    "afterMaxEm": 2.82
+    "lines": 3,
+    "beforeMaxEm": 1.14,
+    "afterMaxEm": 1.14
    }
   },
   "grid": [

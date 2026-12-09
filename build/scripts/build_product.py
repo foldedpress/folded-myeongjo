@@ -1,5 +1,14 @@
 """Folded Myeongjo (접힌명조) build from Source Han Serif KR VF.
 
+1.101
+- a closing quote looks past apostrophes and other closing quotes for its opening one;
+  when none is in reach it drops to Latin height only after 50 glyphs (a long Latin
+  quotation), not right after a break. Web browsers shape Hangul and Latin in separate
+  runs, so a quote opened right after Hangul kept its opening mark at Hangul height while
+  the 1.100 rule dropped the closing one. An apostrophe inside a Latin word always drops.
+  Released 1.101 fonts were made by patching only this GSUB rule into the 1.100 fonts
+  (patch_calt_1101.py); outlines and hints are those of 1.100.
+
 1.100
 - every glyph of Source Han Serif KR is carried: all hanja, Old Hangul jamo and their
   positional variants, vertical forms, symbols (same cmap and UVS as the source)
@@ -25,7 +34,7 @@ import geom
 
 VF, OUT = sys.argv[1], sys.argv[2]
 ONLY = os.environ.get('FM_STYLE')
-VERSION = '1.100'
+VERSION = '1.101'
 CAL = json.load(open('/home/claude/work/cal.json'))
 WS, VS, HS, CY = CAL['w'], CAL['V'], CAL['H'], CAL['cy']
 CX = 483.0              # centre of the 966 Hangul cell in the source
@@ -551,11 +560,12 @@ def build(args):
         rules.append('  sub @OPNB_L' + ' @NBB' * k + " @CLSB' lookup LOWER;")
     for k in range(SPAN):
         rules.append('  ignore sub @OPNB' + ' @NBB' * k + " @CLSB';")
+    # quotes look past apostrophes and other closing quotes for their opening one (1.101)
     qrules = []
     for k in range(SPAN):
-        qrules.append('  sub @OPNQ_L' + ' @NBQ' * k + " @CLSQ' lookup LOWER;")
+        qrules.append('  sub @OPNQ_L' + ' @NBQ2' * k + " @CLSQ' lookup LOWER;")
     for k in range(SPAN):
-        qrules.append('  ignore sub @OPNQ' + ' @NBQ' * k + " @CLSQ';")
+        qrules.append('  ignore sub @OPNQ' + ' @NBQ2' * k + " @CLSQ';")
     calt_fea = '\n'.join(f'languagesystem {s} {l};' for s, l in LANGSYS) + f'''
 @LC = [{' '.join(sorted(LC))}];
 @LET = [{' '.join(sorted(LET))}];
@@ -570,6 +580,9 @@ def build(args):
 @DASH = [{cl(DASH)}];
 @NBB = [{' '.join(nbb)}];
 @NBQ = [{' '.join(nbq)}];
+@NBQ2 = [@NBQ @CLSQ {cll(CLS_Q)}];
+@ANY = [@NBQ2 @OPNQ @OPNQ_L];
+@APOS = [{cl([0x2019])}];
 lookup LOWER {{
 {chr(10).join(f'  sub {n} by {n}.lat;' for n in names(RAISE))}
 }} LOWER;
@@ -579,9 +592,10 @@ feature calt {{
   sub @LET @CLSB' lookup LOWER;
   sub @LET @AFT @CLSB' lookup LOWER;
   sub @OPNQ' lookup LOWER @LATD;
+  sub @LET @APOS' lookup LOWER @LET;
 {chr(10).join(qrules)}
-  sub @LATD @CLSQ' lookup LOWER;
-  sub @LATD @AFT @CLSQ' lookup LOWER;
+  sub{' @ANY' * (SPAN - 1)} @LATD @CLSQ' lookup LOWER;
+  sub{' @ANY' * (SPAN - 2)} @LATD @AFT @CLSQ' lookup LOWER;
   sub @LC @DASH' lookup LOWER;
   sub @DASH' lookup LOWER @LC;
 }} calt;

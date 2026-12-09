@@ -2,7 +2,7 @@ import os, re, json, html, threading, functools, http.server, socketserver, shut
 from fontTools.ttLib import TTFont
 from playwright.sync_api import sync_playwright
 
-ROOT = '/home/claude/product11'
+ROOT = '/home/claude/product12'
 SPEC = f'{ROOT}/spec'
 os.makedirs(SPEC, exist_ok=True)
 shutil.copy('/home/claude/dl/SourceHanSerifKR-Regular.otf', f'{SPEC}/BMJ.otf')
@@ -10,7 +10,7 @@ for s in ('Regular', 'Bold'):
     shutil.copy(f'{ROOT}/FoldedMyeongjo-{s}.otf', f'{SPEC}/FM-{s}.otf')
 B = {r['style']: r for r in json.load(open(f'{ROOT}/build.json'))}
 esc = html.escape
-VER, DATE = '1.100', '2026. 12. 9.'
+VER, DATE = '1.101', '2026. 12. 9.'
 
 PA = ('밤이 깊어지자 인쇄소 골목의 셔터가 하나씩 내려갔다. 마지막까지 불이 켜진 곳은 활판을 정리하던 김 씨의 작업장이었다. '
       '그는 납 활자를 한 줄씩 꺼내 손끝으로 쓸어 보고, 닳은 글자만 골라 종이 상자에 담았다. 뺐다 꽂았다 하기를 수천 번, '
@@ -43,7 +43,7 @@ DISPLAY = '리을 이응 짠물 흙빛'
 CHK = ['이기히 그스므 가각나낙다닥 리을 짠물',
        '단어(괄호) 『책』은 「글」을 “말”과 ‘뜻’',
        '끝. 쉼표, 정말? 그래! 줄표—여기 말줄임…',
-       '단어(괄호) 단어(Latin) 단어(漢字) “한글” “Latin”']
+       '(Latin) “Latin” e-mail (Figure 3)']
 GLY = ['가나다라마바사아자차카타파하 갉갊갋값 뷁쀍',
        '韓國 活字 文化 書冊 讀書 印刷 出版',
        'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
@@ -219,7 +219,7 @@ P.append(f"""<section class='page'>
 <div class='row top' style='grid-template-columns:24mm 1fr'><div>{size_lab('본명조  {}pt', 'p5c')}</div><div><div class='s fit nw' data-fit='w' data-box data-lines data-group='p5c' data-trim='0' style="font:17pt/1.6 'BMJ'">{lines(CHK)}</div></div></div>
 <div class='row' style='grid-template-columns:24mm 1fr'><div>{size_lab('접힌명조  {}pt', 'p5c')}</div><div><div class='s fit nw' data-fit='w' data-box data-lines data-group='p5c' data-trim='0' style="font:17pt/1.6 'FM'">{lines(CHK)}</div></div></div>
 <div class='row' style='grid-template-columns:24mm 1fr'><div>{size_lab('접힌명조, 문맥 대체 끔  {}pt', 'p5c')}</div><div><div class='s fit nw' data-fit='w' data-box data-lines data-group='p5c' data-trim='0' style="font:17pt/1.6 'FM';font-feature-settings:'calt' 0">{lines(CHK)}</div></div></div>
-<div class='row' style='grid-template-columns:1fr'><div>{lab('접힌명조의 괄호, 대괄호, 따옴표, 줄표는 처음부터 한글 높이로 그렸다. 문맥 대체가 켜진 곳에서는 로마자가 든 괄호와 따옴표만 원래 높이로 바뀌고, 닫는 쪽은 여는 쪽 높이를 따른다. 넷째 줄의 (Latin)과 “Latin”이 그 경우다. 문맥 대체를 끈 셋째 판은 한국어 세 줄이 둘째 판과 같다. 낫표와 겹낫표는 반각으로 줄여 조사가 바로 붙는다.')}</div></div>
+<div class='row' style='grid-template-columns:1fr'><div>{lab('접힌명조의 괄호, 대괄호, 따옴표, 줄표는 처음부터 한글 높이로 그렸다. 문맥 대체가 켜진 곳에서는 로마자가 든 괄호와 따옴표만 원래 높이로 바뀌고, 닫는 쪽은 여는 쪽 높이를 따른다. 로마자로 시작하는 넷째 줄이 그 경우다. 문맥 대체를 끈 셋째 판은 한국어 세 줄이 둘째 판과 같다. 낫표와 겹낫표는 반각으로 줄여 조사가 바로 붙는다.')}</div></div>
 <div class='row grow' style='grid-template-columns:1fr 1fr'>{big5('BMJ', '본명조')}{big5('FM', '접힌명조')}</div>
 {foot(5)}</section>""")
 
@@ -246,7 +246,7 @@ rows7 = [
     ('라이선스', "SIL Open Font License 1.1. 인쇄, 웹, 영상, 로고, 임베딩에 무료로 쓰고, 고치고, 다시 배포할 수 있다. 글꼴 파일만 따로 팔 수는 없고, 고친 글꼴은 같은 라이선스로 배포해야 한다. 바탕인 본명조의 예약 글꼴 이름 'Source'는 고친 글꼴에 쓸 수 없어서 이름을 새로 붙였다."),
     ('바탕', "Source Han Serif KR 2.003 가변판. Adobe, Google 제작, 한국어 디자인 협력 산돌커뮤니케이션. Copyright 2017-2022 Adobe, with Reserved Font Name 'Source'."),
     ('펴낸 곳', "접힌프레스, 한하람디자인스튜디오 (notjust.co.kr). 방향과 판정은 한하람이 정했고, 윤곽 변환과 빌드는 AI(Claude)와 함께 했다."),
-    ('판', f"{VER} ({DATE}) 문장부호를 처음부터 한글 높이로 그림, 본명조 글자를 모두 넣고 옛한글 조합과 세로쓰기를 더함, 넓은 로마자 18자의 기준선을 바로잡음. 1.001 화면 힌트와 CID 구조. 1.000 첫 판."),
+    ('판', f"{VER} ({DATE}) 웹 브라우저에서 닫는 따옴표가 여는 쪽과 어긋나던 것을 바로잡음. 1.100 문장부호를 처음부터 한글 높이로 그리고 본명조 글자를 모두 넣음, 옛한글 조합과 세로쓰기. 1.001 화면 힌트와 CID 구조. 1.000 첫 판."),
 ]
 def code(t):
     for c in ("font-family: 'Folded Myeongjo';", 'word-break: keep-all;'):
