@@ -1,0 +1,121 @@
+{
+ "Proportional": {
+  "LanguageGroup": 1,
+  "BlueValues": [
+   -14,
+   0,
+   501,
+   514,
+   719,
+   734,
+   795,
+   806
+  ],
+  "OtherBlues": [
+   -271,
+   -260
+  ],
+  "StdHW": 38,
+  "StdVW": 41
+ },
+ "Alphabetic": {
+  "LanguageGroup": 1,
+  "BlueValues": [
+   19,
+   34,
+   505,
+   520,
+   712,
+   728,
+   777,
+   788
+  ],
+  "OtherBlues": [
+   -227,
+   -218
+  ],
+  "StdHW": 35,
+  "StdVW": 43
+ },
+ "DingbatsDigits": {
+  "LanguageGroup": 1,
+  "BlueValues": [
+   25,
+   34,
+   505,
+   505,
+   712,
+   712,
+   752,
+   752
+  ],
+  "StdHW": 35,
+  "StdVW": 44
+ },
+ "Dingbats": {
+  "LanguageGroup": 1,
+  "BlueValues": [
+   -1100,
+   -1100,
+   1900,
+   1900
+  ],
+  "StdHW": 28,
+  "StdVW": 34
+ },
+ "Generic": {
+  "LanguageGroup": 1,
+  "BlueValues": [
+   -250,
+   -250,
+   1100,
+   1100
+  ],
+  "StdHW": 36,
+  "StdVW": 36
+ },
+ "Kana": {
+  "LanguageGroup": 1,
+  "BlueValues": [
+   -250,
+   -250,
+   1100,
+   1100
+  ],
+  "StdHW": 27,
+  "StdVW": 29
+ },
+ "Jamo": {
+  "LanguageGroup": 1,
+  "BlueValues": [
+   -250,
+   -250,
+   1100,
+   1100
+  ],
+  "StdHW": 26,
+  "StdVW": 37
+ },
+ "Ideographs": {
+  "LanguageGroup": 1,
+  "BlueValues": [
+   -250,
+   -250,
+   1100,
+   1100
+  ],
+  "StdHW": 27,
+  "StdVW": 29
+ },
+ "Hangul": {
+  "LanguageGroup": 1,
+  "BlueValues": [
+   -250,
+   -250,
+   1100,
+   1100
+  ],
+  "StdHW": 26,
+  "StdVW": 37
+ }
+}

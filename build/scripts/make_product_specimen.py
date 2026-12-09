@@ -2,15 +2,16 @@ import os, re, json, html, threading, functools, http.server, socketserver, shut
 from fontTools.ttLib import TTFont
 from playwright.sync_api import sync_playwright
 
-ROOT = '/home/claude/product13'
+ROOT = '/home/claude/product14'
 SPEC = f'{ROOT}/spec'
 os.makedirs(SPEC, exist_ok=True)
 shutil.copy('/home/claude/dl/SourceHanSerifKR-Regular.otf', f'{SPEC}/BMJ.otf')
 for s in ('Regular', 'Bold'):
-    shutil.copy(f'{ROOT}/FoldedMyeongjo-{s}.otf', f'{SPEC}/FM-{s}.otf')
+    shutil.copy(f'{ROOT}/static/FoldedMyeongjo-{s}.otf', f'{SPEC}/FM-{s}.otf')
+shutil.copy(f'{ROOT}/FoldedMyeongjo[wght].otf', f'{SPEC}/FMV.otf')   # 1.300 가변판
 B = {r['style']: r for r in json.load(open(f'{ROOT}/build.json'))}
 esc = html.escape
-VER, DATE = '1.200', '2026. 12. 9.'
+VER, DATE = '1.300', '2026. 12. 10.'
 
 PA = ('밤이 깊어지자 인쇄소 골목의 셔터가 하나씩 내려갔다. 마지막까지 불이 켜진 곳은 활판을 정리하던 김 씨의 작업장이었다. '
       '그는 납 활자를 한 줄씩 꺼내 손끝으로 쓸어 보고, 닳은 글자만 골라 종이 상자에 담았다. 뺐다 꽂았다 하기를 수천 번, '
@@ -84,6 +85,7 @@ css = """
 @font-face{font-family:'BMJ';src:url('BMJ.otf')}
 @font-face{font-family:'FM';src:url('FM-Regular.otf');font-weight:400}
 @font-face{font-family:'FM';src:url('FM-Bold.otf');font-weight:700}
+@font-face{font-family:'FMV';src:url('FMV.otf');font-weight:100 900}
 @page{size:210mm 297mm;margin:0}
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff;color:#000}
@@ -153,7 +155,7 @@ P.append(f"""<section class='page'>
 <div>{lab('<b>펴낸 곳</b><br>접힌프레스, 한하람디자인스튜디오')}</div>
 </div>
 <div class='row' style='grid-template-columns:1fr'>
-<div style='padding:2.6mm 2.6mm 3mm'><p class='s' data-tt data-hang data-rag style="font:400 11pt/19pt 'FM'">디자이너는 조판할 때 글줄을 여기저기 손으로 접어 가며 짠다. 접힌명조는 이미 접혀 있는 명조다. 본명조의 윤곽과 획 굵기를 그대로 두고, 책 본문을 짤 때마다 손으로 고치던 것들을 글꼴 안에 넣었다. 폭을 줄여 자간 0으로도 글줄이 단단하게 붙는다. 괄호와 따옴표, 줄표, 붙임표는 처음부터 한글 높이로 그렸고, 로마자 옆에서만 원래 높이로 바뀌게 했다. 자간과 커닝, 오픈타입 메뉴는 기본값 그대로 두면 된다.</p>
+<div style='padding:2.6mm 2.6mm 3mm'><p class='s' data-tt data-hang data-rag style="font:400 11pt/19pt 'FM'">디자이너는 조판할 때 글줄을 여기저기 손으로 접어 가며 짠다. 접힌명조는 이미 접혀 있는 명조다. 본명조의 윤곽과 획 굵기를 그대로 두고, 책 본문을 짤 때마다 손으로 고치던 것들을 글꼴 안에 넣었다. 폭을 줄여 자간 0으로도 글줄이 단단하게 붙는다. 괄호와 따옴표, 줄표, 붙임표는 처음부터 한글 높이로 그렸고, 로마자 옆에서만 원래 높이로 바뀌게 했다. 자간과 커닝, 오픈타입 메뉴는 기본값 그대로 두면 된다. 굵기는 100부터 900까지 아홉이고, 가변판 하나로도 쓸 수 있다.</p>
 <p class='s' data-hang data-rag style="font:400 11pt/19pt 'FM';margin-top:4mm">{PC_HTML}</p></div>
 </div>
 <div class='row grow' style='grid-template-columns:repeat(3,1fr)'>{glyph_cells(400, 'Regular')}</div>
@@ -167,6 +169,7 @@ P.append(f"""<section class='page'>
 <div class='h'><span>본명조에서 바뀐 것</span><span>Regular 기준, 1,000유닛</span></div>
 <table><tr><th style='width:24%'>항목</th><th style='width:34%'>본명조 Regular</th><th>접힌명조 Regular</th></tr>
 <tr><td>세로획 / 가로획</td><td>71 / 44 (1.6배)</td><td>같음. Bold {Bd['V']:.0f} / {Bd['H']:.0f}도 본명조 Bold와 같음</td></tr>
+<tr><td>굵기</td><td>가변판 250~900, 이름 붙은 굵기 일곱</td><td>가변판 100~900, 이름 붙은 굵기 아홉. 100과 200은 본명조보다 가늘게 늘려 뽑음</td></tr>
 <tr><td>한글 폭</td><td>966 고정</td><td>910 고정, 글자를 칸 안 광학 중심에 앉힘</td></tr>
 <tr><td>글자 몸집</td><td>100%</td><td>가로 95%, 세로 98%</td></tr>
 <tr><td>비례 메트릭(palt)</td><td>한글 0자</td><td>한글 {R['hangul']:,}자, 켜면 평균 폭 {R['prop_mean']:.0f}</td></tr>
@@ -223,20 +226,42 @@ P.append(f"""<section class='page'>
 <div class='row grow' style='grid-template-columns:1fr 1fr'>{big5('BMJ', '본명조')}{big5('FM', '접힌명조')}</div>
 {foot(5)}</section>""")
 
-# 6쪽 굵기와 글자
+# 6쪽 굵기 아홉 (1.300 가변판)
+W9 = [(100, 'Thin', 37, 26), (200, 'ExtraLight', 48, 31), (300, 'Light', 61, 39), (400, 'Regular', 71, 44),
+      (500, 'Medium', 84, 51), (600, 'SemiBold', 97, 58), (700, 'Bold', 116, 68), (800, 'ExtraBold', 127, 75), (900, 'Heavy', 139, 81)]
+rows9 = ''.join(
+    f"<div class='row{' top' if i == 0 else ''}' style='grid-template-columns:24mm 1fr'><div>{lab(f'<b>{w} {n}</b><br>{v} / {h}')}</div>"
+    f"<div><p class='s fit nw' data-fit='w' data-group='p6w' data-max='40' data-trim='0' style=\"font:{w} 30pt/1.25 'FMV'\">활자를 고르는 손 韓國活字 Ag</p></div></div>"
+    for i, (w, n, v, h) in enumerate(W9))
+PW = ('밤이 깊어지자 인쇄소 골목의 셔터가 하나씩 내려갔다. 마지막까지 불이 켜진 곳은 활판을 정리하던 김 씨의 작업장이었다. '
+      '그는 납 활자를 한 줄씩 꺼내 손끝으로 쓸어 보고, 닳은 글자만 골라 종이 상자에 담았다.')
+cols6 = ''.join(f"<div>{lab(f'{w} {n}  9.5/16.5pt')}<p class='s' data-tt='2.2' data-rag style=\"font:{w} 9.5pt/16.5pt 'FMV'\">{esc(PW)}</p></div>"
+                for w, n in ((300, 'Light'), (400, 'Regular'), (500, 'Medium')))
+P.append(f"""<section class='page'>
+<div class='h'><span>굵기 아홉</span><span>가변판 100~900, 세로획 / 가로획(1,000유닛)</span></div>
+{rows9}
+<div class='row' style='grid-template-columns:repeat(3,1fr)'>{cols6}</div>
+<div class='row grow' style='grid-template-columns:1fr 1fr'>
+<div class='cell'>{size_lab('100 Thin  {}pt', 'p6c')}<div class='stage'><div class='s fit nw' data-fit='wh' data-group='p6c' style="font:100 80pt/1.1 'FMV'">접힌명조</div></div></div>
+<div class='cell'>{size_lab('900 Heavy  {}pt', 'p6c')}<div class='stage'><div class='s fit nw' data-fit='wh' data-group='p6c' style="font:900 80pt/1.1 'FMV'">접힌명조</div></div></div>
+</div>
+<div class='row' style='grid-template-columns:1fr'><div>{lab('250부터 900까지는 본명조 가변판과 같은 획 굵기다. 100과 200은 본명조에 없는 굵기라, 가장 가는 ExtraLight(250)에서 같은 비율로 더 가늘게 뽑았다. 400은 1.200 Regular와 같고, 700은 1.200 Bold와 획 굵기가 1유닛도 차이 나지 않는다. 가변판 이름은 Folded Myeongjo VF.')}</div></div>
+{foot(6)}</section>""")
+
+# 7쪽 글자와 크기 (1.200까지 6쪽 굵기와 글자)
 wf = ''.join(f"<div class='wf'><span class='lab'>{s}pt</span><span class='t' style='font-size:{s}pt;line-height:1.55'>{esc(WF)}</span></div>"
              for s in (7, 8, 9, 10, 11, 12))
 P.append(f"""<section class='page'>
-<div class='h'><span>굵기와 글자</span><span>자간 0, 커닝 메트릭</span></div>
+<div class='h'><span>글자와 크기</span><span>자간 0, 커닝 메트릭</span></div>
 <div class='row top' style='grid-template-columns:24mm 1fr'><div>{size_lab('Regular  {}pt', 'p6a')}</div><div><p class='s fit nw' data-fit='w' data-group='p6a' data-max='46' data-trim='0' style="font:400 36pt/1.3 'FM'">활자를 고르는 손</p></div></div>
 <div class='row' style='grid-template-columns:24mm 1fr'><div>{size_lab('Bold  {}pt', 'p6a')}</div><div><p class='s fit nw' data-fit='w' data-group='p6a' data-max='46' data-trim='0' style="font:700 36pt/1.3 'FM'">활자를 고르는 손</p></div></div>
 <div class='row' style='grid-template-columns:24mm 1fr'><div>{size_lab('Regular  {}pt', 'p6b')}</div><div><div class='s fit nw' data-fit='w' data-lines data-group='p6b' data-max='19' data-trim='0' style="font:400 17pt/1.45 'FM'">{lines(GLY)}</div></div></div>
 <div class='row' style='grid-template-columns:24mm 1fr'><div>{size_lab('Bold  {}pt', 'p6b')}</div><div><div class='s fit nw' data-fit='w' data-lines data-group='p6b' data-max='19' data-trim='0' style="font:700 17pt/1.45 'FM'">{lines(GLY)}</div></div></div>
 <div class='row' style='grid-template-columns:24mm 1fr'><div>{lab('Regular<br>크기별 본문')}</div><div>{wf}</div></div>
 <div class='row grow' style='grid-template-columns:24mm 1fr'><div>{lab('Regular<br>폭 910 격자', " id='gridlab'")}</div><div class='cell' style='padding-right:2.6mm'><div class='stage' style='margin-top:0'><div class='s fit' id='grid' style="font:400 24pt/1.45 'FM';white-space:pre"></div></div></div></div>
-{foot(6)}</section>""")
+{foot(7)}</section>""")
 
-# 7쪽 쓰는 법과 라이선스
+# 8쪽 쓰는 법과 라이선스
 rows7 = [
     ('설정', "따로 할 것이 없다. 자간 0, 커닝 기본값, 오픈타입 메뉴도 기본값 그대로 둔다. 문맥 대체를 쓰지 않는 워드에서도, 쓰는 인디자인과 웹에서도 한국어 문장의 문장부호는 같은 높이로 나온다. 글의 언어를 한국어로 지정하든 안 하든 같다."),
     ('글꼴이 못 하는 것', "줄바꿈과 행간은 프로그램이 정한다. 웹에서는 word-break: keep-all; 한 줄로 어절 단위 줄바꿈을 켠다. 행간은 본문 기준 글자 크기의 170% 안팎, 9.5pt에 16.5pt를 권한다."),
@@ -246,7 +271,7 @@ rows7 = [
     ('라이선스', "SIL Open Font License 1.1. 인쇄, 웹, 영상, 로고, 임베딩에 무료로 쓰고, 고치고, 다시 배포할 수 있다. 글꼴 파일만 따로 팔 수는 없고, 고친 글꼴은 같은 라이선스로 배포해야 한다. 바탕인 본명조의 예약 글꼴 이름 'Source'는 고친 글꼴에 쓸 수 없어서 이름을 새로 붙였다."),
     ('바탕', "Source Han Serif KR 2.003 가변판. Adobe, Google 제작, 한국어 디자인 협력 산돌커뮤니케이션. Copyright 2017-2022 Adobe, with Reserved Font Name 'Source'."),
     ('펴낸 곳', "접힌프레스, 한하람디자인스튜디오 (notjust.co.kr). 방향과 판정은 한하람이 정했고, 윤곽 변환과 빌드는 AI(Claude)와 함께 했다."),
-    ('판', f"{VER} ({DATE}) 획 굵기를 본명조로 되돌림, 웹 브라우저에서 닫는 따옴표가 여는 쪽과 어긋나던 것을 바로잡음. 1.100 문장부호를 처음부터 한글 높이로 그리고 본명조 글자를 모두 넣음. 1.001 화면 힌트와 CID 구조. 1.000 첫 판."),
+    ('판', f"{VER} ({DATE}) 굵기를 100부터 900까지 넓힌 가변판과 굵기별 고정 파일 아홉. 1.200 획 굵기를 본명조로 되돌림, 웹 브라우저에서 닫는 따옴표가 여는 쪽과 어긋나던 것을 바로잡음. 1.100 문장부호를 처음부터 한글 높이로 그리고 본명조 글자를 모두 넣음. 1.001 화면 힌트와 CID 구조. 1.000 첫 판."),
 ]
 def code(t):
     for c in ("font-family: 'Folded Myeongjo';", 'word-break: keep-all;'):
@@ -260,7 +285,7 @@ P.append(f"""<section class='page p7'>
 <div class='h'><span>쓰는 법과 라이선스</span><span>{VER}</span></div>
 {rows7_html}
 <div class='row' style='grid-template-columns:1fr'><div style='padding:2.6mm 2.6mm'><div class='s fit nw' data-fit='w' data-group='p7t' data-max='300' data-trim='0' style="font:700 108pt/1.08 'FM';letter-spacing:-0.02em">접힌명조</div></div></div>
-{foot(7)}</section>""")
+{foot(8)}</section>""")
 
 JS = open('/home/claude/scripts/specimen_layout.js', encoding='utf-8').read()
 open(f'{SPEC}/index.html', 'w', encoding='utf-8').write(
@@ -283,7 +308,7 @@ with sync_playwright() as p:
     pg = b.new_page()
     pg.goto(f'http://127.0.0.1:{httpd.server_address[1]}/index.html', wait_until='networkidle', timeout=300000)
     status = pg.evaluate("""async () => {
-      for (const f of ['10pt BMJ', '10pt FM', 'bold 10pt FM', '10pt "Noto Sans CJK KR"']) { try { await document.fonts.load(f, '가A'); } catch (e) {} }
+      for (const f of ['10pt BMJ', '10pt FM', 'bold 10pt FM', '100 10pt FMV', '900 10pt FMV', '10pt "Noto Sans CJK KR"']) { try { await document.fonts.load(f, '가A'); } catch (e) {} }
       await document.fonts.ready;
       return [...document.fonts].map(f => [f.family, f.weight, f.status]);
     }""")

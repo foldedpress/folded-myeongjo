@@ -59,6 +59,24 @@ STYLES = [
     ('Bold', 115.78, 68.28, 700),     # 1.200: Source Han Serif's own strokes (wght 700, cal.json)
 ]
 
+# variable-font masters (FM_VF=1): the source is a two-master VF, linear in its normalised
+# coordinate n (ExtraLight n=0, Heavy n=1), so strokes are V = V0 + KV*n and H = H0 + KH*n.
+# Masters are built straight in n, extrapolating below ExtraLight and above Heavy, from the
+# target vertical stem V; the horizontal follows the same n. Zero-valued positioning entries
+# are kept and charstrings are left unoptimised so every master has the same structure.
+VFM = bool(os.environ.get('FM_VF'))
+V0, KV = CAL['V'][0], CAL['V'][-1] - CAL['V'][0]
+H0, KH = CAL['H'][0], CAL['H'][-1] - CAL['H'][0]
+def vf_h(v):
+    return H0 + KH * (v - V0) / KV
+if VFM:
+    STYLES = [
+        # name, vertical stem, horizontal stroke, usWeightClass
+        ('W100', 37.0, vf_h(37.0), 100),
+        ('W400', 71.06, vf_h(71.06), 400),
+        ('W900', 139.0, vf_h(139.0), 900),
+    ]
+
 # side bearings (left, right) for punctuation re-spaced for Korean text
 PUNCT = {
     0x28: (30, 12), 0x29: (12, 30), 0x5B: (34, 14), 0x5D: (14, 34),
@@ -132,6 +150,39 @@ class Inst:
         if w not in self.cache:
             self.cache[w] = VarStoreInstancer(self.store, self.vf['fvar'].axes, norm_loc(self.vf, w))
         return self.cache[w]
+
+
+class XInst:
+    """VF mode: deltas at n, extrapolated (single region 0..1, so the scalar is n itself)."""
+    def __init__(self, vf, store):
+        self.full = VarStoreInstancer(store, vf['fvar'].axes, {'wght': 1.0})
+
+    def __call__(self, n):
+        full = self.full
+
+        class _At:
+            def __getitem__(self, idx):
+                return full[idx] * n
+        return _At()
+
+
+class XGlyphSet:
+    """VF mode: outlines at normalised n by blending the two source masters (extrapolates)."""
+    def __init__(self, gs0, gs1, n):
+        self.gs0, self.gs1, self.n = gs0, gs1, n
+
+    def __getitem__(self, name):
+        g0, g1, n = self.gs0[name], self.gs1[name], self.n
+
+        class _G:
+            width = g0.width + n * (g1.width - g0.width)
+
+            def draw(self, pen):
+                a, b = geom.record(g0), geom.record(g1)
+                for (op, pa), (op2, pb) in zip(a, b):
+                    assert op == op2
+                    getattr(pen, op)(*[(x0 + n * (x1 - x0), y0 + n * (y1 - y0)) for (x0, y0), (x1, y1) in zip(pa, pb)])
+        return _G()
 
 
 def dev(d, inst):
@@ -256,17 +307,33 @@ def build(args):
     cls, inv_cm = classify(vf)
     cache = {}
 
-    def gs(w):
-        w = round(w * 2) / 2
-        if w not in cache:
-            cache[w] = vf.getGlyphSet(location={'wght': w})
-        return cache[w]
+    if VFM:
+        ends = (vf.getGlyphSet(location={'wght': 250}), vf.getGlyphSet(location={'wght': 900}))
 
-    wts = {
-        'han': (inv(VS, V / SXH), inv(HS, H / SYH)),
-        'fw': (inv(VS, V / SFW), inv(HS, H / SFW)),
-        'lat': (inv(VS, V / SXL), inv(HS, H)),
-    }
+        def gs(n):
+            n = round(n, 5)
+            if n not in cache:
+                cache[n] = XGlyphSet(ends[0], ends[1], n)
+            return cache[n]
+
+        nv, nh = (lambda v: (v - V0) / KV), (lambda h: (h - H0) / KH)
+        wts = {
+            'han': (nv(V / SXH), nh(H / SYH)),
+            'fw': (nv(V / SFW), nh(H / SFW)),
+            'lat': (nv(V / SXL), nh(H)),
+        }
+    else:
+        def gs(w):
+            w = round(w * 2) / 2
+            if w not in cache:
+                cache[w] = vf.getGlyphSet(location={'wght': w})
+            return cache[w]
+
+        wts = {
+            'han': (inv(VS, V / SXH), inv(HS, H / SYH)),
+            'fw': (inv(VS, V / SFW), inv(HS, H / SFW)),
+            'lat': (inv(VS, V / SXL), inv(HS, H)),
+        }
     punct = {cmap[c]: PUNCT[c] for c in PUNCT if c in cmap}
     raised = {cmap[c]: dy for c, dy in RAISE.items() if c in cmap}
     glyphs, aff, hang_geo = {}, {}, {}
@@ -283,7 +350,7 @@ def build(args):
         src = gs(ax)[n]
         vx = geom.record(src)
         val = vx
-        if vx and abs(ax - ay) > 0.25:
+        if vx and abs(ax - ay) > (1e-4 if VFM else 0.25):
             val = geom.combine(vx, geom.record(gs(ay)[n]))
             if val is None:
                 fails += 1
@@ -346,7 +413,7 @@ def build(args):
 
     # ---------------- GPOS as feature code ----------------
     gdef_store = vf['GDEF'].table.VarStore
-    inst = Inst(vf, gdef_store)
+    inst = (XInst if VFM else Inst)(vf, gdef_store)
 
     def vrec(v, g):
         if v is None:
@@ -393,7 +460,7 @@ def build(args):
                             continue
                         seen.add(g)
                         v = vrec(s.Value if s.Format == 1 else s.Value[i], g)
-                        if any(v):
+                        if any(v) or VFM:
                             body.append(f'pos {g} <{v[0]} {v[1]} {v[2]} {v[3]}>;')
                 elif t == 2 and s.Format == 1:
                     for i, g1 in enumerate(s.Coverage.glyphs):
@@ -403,7 +470,7 @@ def build(args):
                                 continue
                             seen.add((g1, g2))
                             v = vrec(rec.Value1, g1)
-                            if any(v):
+                            if any(v) or VFM:
                                 body.append(f'pos {g1} {g2} <{v[0]} {v[1]} {v[2]} {v[3]}>;')
                 elif t == 4:
                     for j, m in enumerate(s.MarkCoverage.glyphs):
@@ -433,7 +500,7 @@ def build(args):
                 dx, dadv = round(pl - lsb), round(pl + ink + pr - W)
                 if g in sylls:
                     prop_adv.append(W + dadv)
-                if dx or dadv:
+                if dx or dadv or VFM:
                     body.append(f'pos {g} <{dx} 0 {dadv} 0>;')
             stats['PALT_HAN'] = len(body)
             stats['prop_mean'] = round(st.mean(prop_adv), 1)
@@ -470,7 +537,7 @@ def build(args):
                             v1 = rec.Value1
                             x = (getattr(v1, 'XAdvance', 0) or 0) + dev(getattr(v1, 'XAdvDevice', None), ik) if v1 else 0
                             x = round(x * SXL)
-                            if x:
+                            if x or VFM:
                                 kern_lines.append((g1, g2, x))
                 else:
                     c2g = {}
@@ -485,7 +552,7 @@ def build(args):
                             x = (getattr(v1, 'XAdvance', 0) or 0) + dev(getattr(v1, 'XAdvDevice', None), ik) if v1 else 0
                             x = round(x * SXL)
                             for g2 in g2s:
-                                if x and g2 in allowed and (g1, g2) not in seen:
+                                if (x or VFM) and g2 in allowed and (g1, g2) not in seen:
                                     seen.add((g1, g2))
                                     kern_lines.append((g1, g2, x))
     # the lowered hyphen and en dash keep the pairs of their default glyph
@@ -502,7 +569,7 @@ def build(args):
 
     # BASE: ideographic face of the scaled hanja
     bt = vf['BASE'].table
-    binst = Inst(vf, bt.VarStore)
+    binst = (XInst if VFM else Inst)(vf, bt.VarStore)
     base_txt = []
     for axname, axis in (('HorizAxis', 0), ('VertAxis', 1)):
         a = getattr(bt, axname)
@@ -651,7 +718,7 @@ feature calt {{
         val, adv = glyphs[n]
         pen = T2CharStringPen(adv, None)
         geom.replay(val, pen)
-        cs[n] = pen.getCharString()
+        cs[n] = pen.getCharString(optimize=not VFM)
         b = geom.bounds(val) if val else None
         metrics[n] = (int(adv), int(round(b[0])) if b else 0)
         base = n[:-4] if n.endswith('.lat') else n
@@ -704,15 +771,16 @@ feature calt {{
     path = os.path.join(OUT, f'{style}-raw.otf')
     f.save(path)
     size_raw = os.path.getsize(path)
-    import cffsubr
-    f = TTFont(path)
-    cffsubr.subroutinize(f)
-    f.save(path)
+    if not VFM:
+        import cffsubr
+        f = TTFont(path)
+        cffsubr.subroutinize(f)
+        f.save(path)
     json.dump(cls, open(os.path.join(OUT, f'classes_{style}.json'), 'w'))
     from collections import Counter
     return {'style': style, 'V': V, 'H': H, 'ratio': round(V / H, 2),
-            'w_han': [round(x) for x in wts['han']], 'w_fw': [round(x) for x in wts['fw']],
-            'w_lat': [round(x) for x in wts['lat']], 'fails': fails, 'glyphs': len(order),
+            'w_han': [round(x, 3 if VFM else None) for x in wts['han']], 'w_fw': [round(x, 3 if VFM else None) for x in wts['fw']],
+            'w_lat': [round(x, 3 if VFM else None) for x in wts['lat']], 'fails': fails, 'glyphs': len(order),
             'classes': dict(Counter(cls.values())), 'codepoints': len(cmap_out), 'uvs': len(uvs),
             'raised': sorted(raised), 'calt_records': n_calt, 'locl_dropped': n_locl, 'stats': stats,
             'size_raw': size_raw, 'size': os.path.getsize(path)}

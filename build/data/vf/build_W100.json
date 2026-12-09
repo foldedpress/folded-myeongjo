@@ -1,0 +1,67 @@
+[
+ {
+  "style": "W100",
+  "V": 37.0,
+  "H": 25.66325581395349,
+  "ratio": 1.44,
+  "w_han": [
+   -0.163,
+   -0.175
+  ],
+  "w_fw": [
+   -0.143,
+   -0.131
+  ],
+  "w_lat": [
+   -0.163,
+   -0.186
+  ],
+  "fails": 0,
+  "glyphs": 24921,
+  "classes": {
+   "notdef": 1,
+   "lat": 561,
+   "fw": 10688,
+   "jcell": 1478,
+   "han": 11266,
+   "fover": 7,
+   "half": 182,
+   "space": 1,
+   "jover": 737
+  },
+  "codepoints": 23126,
+  "uvs": 322,
+  "raised": [
+   "bracketleft",
+   "bracketright",
+   "emdash",
+   "figuredash",
+   "hyphen",
+   "parenleft",
+   "parenright",
+   "quotedblleft",
+   "quotedblright",
+   "quoteright",
+   "uni02BB"
+  ],
+  "calt_records": 13,
+  "locl_dropped": 9,
+  "stats": {
+   "HALT_5": 47,
+   "MARK_0": 48,
+   "MARK_1": 43,
+   "PALT_7": 331,
+   "PALT_HAN": 11265,
+   "prop_mean": 870.0,
+   "T": 110.7,
+   "VERT_2": 14,
+   "VERT_4": 43,
+   "VHAL_8": 43,
+   "VKRN_9": 128,
+   "VPAL_10": 327,
+   "kern_pairs": 164734
+  },
+  "size_raw": 13302244,
+  "size": 13302244
+ }
+]

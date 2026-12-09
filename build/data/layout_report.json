@@ -4,23 +4,25 @@
   "p1s": 31.5,
   "p2d": 53,
   "p5c": 23.5,
+  "p6w": 36,
   "p6a": 45.5,
   "p6b": 18.5,
   "p7t": 144.5,
-  "p1g": 116.5,
-  "p2b": 112,
-  "p5b": 44
+  "p1g": 107,
+  "p2b": 102.5,
+  "p5b": 44,
+  "p6c": 69
  },
  "problems": [
-  "rag fallback 7-17",
-  "rag fallback 7-18"
+  "rag fallback 8-20",
+  "rag fallback 8-21"
  ],
  "stats": {
   "rag": {
    "1-0": {
-    "lines": 4,
-    "beforeMaxEm": 0.57,
-    "afterMaxEm": 0.57
+    "lines": 5,
+    "beforeMaxEm": 0.86,
+    "afterMaxEm": 0.86
    },
    "1-1": {
     "lines": 3,
@@ -97,40 +99,55 @@
     "beforeMaxEm": 1.49,
     "afterMaxEm": 1.49
    },
-   "7-16": {
+   "6-16": {
+    "lines": 6,
+    "beforeMaxEm": 4.93,
+    "afterMaxEm": 3.16
+   },
+   "6-17": {
+    "lines": 6,
+    "beforeMaxEm": 4.94,
+    "afterMaxEm": 3.15
+   },
+   "6-18": {
+    "lines": 6,
+    "beforeMaxEm": 5.02,
+    "afterMaxEm": 3.23
+   },
+   "8-19": {
     "lines": 3,
     "beforeMaxEm": 3.09,
     "afterMaxEm": 3.09
    },
-   "7-19": {
+   "8-22": {
     "lines": 2,
     "beforeMaxEm": 1.64,
     "afterMaxEm": 1.64
    },
-   "7-20": {
+   "8-23": {
     "lines": 2,
     "beforeMaxEm": 4.15,
     "afterMaxEm": 4.15
    },
-   "7-21": {
+   "8-24": {
     "lines": 3,
     "beforeMaxEm": 1.54,
     "afterMaxEm": 1.54
    },
-   "7-22": {
+   "8-25": {
     "lines": 2,
     "beforeMaxEm": 2.47,
     "afterMaxEm": 2.47
    },
-   "7-23": {
+   "8-26": {
     "lines": 2,
     "beforeMaxEm": 0.64,
     "afterMaxEm": 0.64
    },
-   "7-24": {
+   "8-27": {
     "lines": 3,
-    "beforeMaxEm": 1.95,
-    "afterMaxEm": 1.95
+    "beforeMaxEm": 2.22,
+    "afterMaxEm": 2.22
    }
   },
   "grid": [
